@@ -6,53 +6,51 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #2b2b2b;
-    color: #ffffff;
-    margin: 0;
-    padding: 0px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 30px;
+            background-color: #2b2b2b;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
         }
 
         .grid-pokemon {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            gap: 0px;
-            max-width: 1400px;
+            grid-template-columns: repeat(18, minmax(0, 1fr));
+            gap: 0;
+            width: 100%;
+            max-width: 1920px;
             margin: 0 auto;
         }
 
-.card {
-    text-align: center;
-    border: none;
-    padding: 0px;
-    border-radius: 0px;
-    background: transparent;
-    box-shadow: none;
-    transition: transform 0.2s;
-}
+        .card {
+            text-align: center;
+            border: none;
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            transition: transform 0.2s;
+        }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-3px);
         }
 
         .card img {
             width: 90px;
             height: 90px;
+            max-width: 100%;
             object-fit: contain;
             image-rendering: pixelated;
+            display: block;
+            margin: 0 auto;
         }
 
         .card .name {
-    font-weight: bold;
-    margin: 8px 0 4px 0;
-    font-size: 0.95em;
-    color: #ffffff;
-}
+            font-weight: bold;
+            margin: 0 0 4px 0;
+            font-size: 13px;
+            color: #ffffff;
+        }
     </style>
 </head>
 <body>
@@ -61,130 +59,128 @@
 
     <script>
         const pokemonList = [
-{ name: "Nidorina", file: "nidorina" },
-{ name: "Nidoran♂", file: "nidoranm" },
-{ name: "Diglett", file: "diglett" },
-{ name: "Kadabra", file: "kadabra" },
-{ name: "Bellsprout", file: "bellsprout" },
-{ name: "Weepinbell", file: "weepinbell" },
-{ name: "Krabby", file: "krabby" },
-{ name: "Exeggcute", file: "exeggcute" },
-{ name: "Hitmonlee", file: "hitmonlee" },
-{ name: "Chansey", file: "chansey" },
-{ name: "Tangela", file: "tangela" },
-{ name: "Staryu", file: "staryu" },
-{ name: "Cyndaquil", file: "cyndaquil" },
-{ name: "Hoothoot", file: "hoothoot" },
-{ name: "Chinchou", file: "chinchou" },
-{ name: "Igglybuff", file: "igglybuff" },
-{ name: "Aipom", file: "aipom" },
-{ name: "Murkrow", file: "murkrow" },
-{ name: "Forretress", file: "forretress" },
-{ name: "Gligar", file: "gligar" },
-{ name: "Delibird", file: "delibird" },
-{ name: "Mantine", file: "mantine" },
-{ name: "Tyrogue", file: "tyrogue" },
-{ name: "Miltank", file: "miltank" },
-{ name: "Pupitar", file: "pupitar" },
-{ name: "Treecko", file: "treecko" },
-{ name: "Grovyle", file: "grovyle" },
-{ name: "Loudred", file: "loudred" },
-{ name: "Makuhita", file: "makuhita" },
-{ name: "Skitty", file: "skitty" },
-{ name: "Sableye", file: "sableye" },
-{ name: "Wailmer", file: "wailmer" },
-{ name: "Trapinch", file: "trapinch" },
-{ name: "Corphish", file: "corphish" },
-{ name: "Baltoy", file: "baltoy" },
-{ name: "Kecleon", file: "kecleon" },
-{ name: "Duskull", file: "duskull" },
-{ name: "Dusclops", file: "dusclops" },
-{ name: "Wynaut", file: "wynaut" },
-{ name: "Snorunt", file: "snorunt" },
-{ name: "Spheal", file: "spheal" },
-{ name: "Sealeo", file: "sealeo" },
-{ name: "Registeel", file: "registeel" },
-{ name: "Kyogre", file: "kyogre" },
-{ name: "Jirachi", file: "jirachi" },
-{ name: "Starly", file: "starly" },
-{ name: "Shinx", file: "shinx" },
-{ name: "Mothim", file: "mothim" },
-{ name: "Buizel", file: "buizel" },
-{ name: "Cherubi", file: "cherubi" },
-{ name: "Stunky", file: "stunky" },
-{ name: "Happiny", file: "happiny" },
-{ name: "Riolu", file: "riolu" },
-{ name: "Mantyke", file: "mantyke" },
-{ name: "Dusknoir", file: "dusknoir" },
-{ name: "Regigigas", file: "regigigas" },
-{ name: "Phione", file: "phione" },
-{ name: "Herdier", file: "herdier" },
-{ name: "Pansage", file: "pansage" },
-{ name: "Pansear", file: "pansear" },
-{ name: "Simipour", file: "simipour" },
-{ name: "Tranquill", file: "tranquill" },
-{ name: "Woobat", file: "woobat" },
-{ name: "Tympole", file: "tympole" },
-{ name: "Seismitoad", file: "seismitoad" },
-{ name: "Cottonee", file: "cottonee" },
-{ name: "Scrafty", file: "scrafty" },
-{ name: "Archen", file: "archen" },
-{ name: "Garbodor", file: "garbodor" },
-{ name: "Minccino", file: "minccino" },
-{ name: "Gothita", file: "gothita" },
-{ name: "Duosion", file: "duosion" },
-{ name: "Swanna", file: "swanna" },
-{ name: "Karrablast", file: "karrablast" },
-{ name: "Foongus", file: "foongus" },
-{ name: "Elgyem", file: "elgyem" },
-{ name: "Litwick", file: "litwick" },
-{ name: "Cubchoo", file: "cubchoo" },
-{ name: "Mienfoo", file: "mienfoo" },
-{ name: "Vullaby", file: "vullaby" },
-{ name: "Mandibuzz", file: "mandibuzz" },
-{ name: "Thundurus", file: "thundurus" },
-{ name: "Quilladin", file: "quilladin" },
-{ name: "Fennekin", file: "fennekin" },
-{ name: "Fletchling", file: "fletchling" },
-{ name: "Scatterbug", file: "scatterbug" },
-{ name: "Pancham", file: "pancham" },
-{ name: "Spritzee", file: "spritzee" },
-{ name: "Binacle", file: "binacle" },
-{ name: "Barbaracle", file: "barbaracle" },
-{ name: "Clauncher", file: "clauncher" },
-{ name: "Rowlet", file: "rowlet" },
-{ name: "Trumbeak", file: "trumbeak" },
-{ name: "Grubbin", file: "grubbin" },
-{ name: "Cutiefly", file: "cutiefly" },
-{ name: "Rockruff", file: "rockruff" },
-{ name: "Fomantis", file: "fomantis" },
-{ name: "Comfey", file: "comfey" },
-{ name: "Palossand", file: "palossand" },
-{ name: "Bruxish", file: "bruxish" },
-{ name: "Jangmo-o", file: "jangmoo" },
-{ name: "Cosmoem", file: "cosmoem" },
-{ name: "Pheromosa", file: "pheromosa" },
-{ name: "Poipole", file: "poipole" },
-{ name: "Blacephalon", file: "blacephalon" },
-{ name: "Raboot", file: "raboot" },
-{ name: "Sobble", file: "sobble" },
-{ name: "Dottler", file: "dottler" },
-{ name: "Gossifleur", file: "gossifleur" },
-{ name: "Drednaw", file: "drednaw" },
-{ name: "Appletun", file: "appletun" },
-{ name: "Arrokuda", file: "arrokuda" },
-{ name: "Cufant", file: "cufant" },
-{ name: "Duraludon", file: "duraludon" },
-{ name: "Enamorus", file: "enamorus" },
-{ name: "Sprigatito", file: "sprigatito" },
-{ name: "Tarountula", file: "tarountula" },
-{ name: "Tandemaus", file: "tandemaus" },
-{ name: "Charcadet", file: "charcadet" },
-{ name: "Shroodle", file: "shroodle" },
-{ name: "Grafaiai", file: "grafaiai" },
-{ name: "Finizen", file: "finizen" },
-{ name: "Cetoddle", file: "cetoddle" },
-{ name: "Tatsugiri", file: "tatsugiri" },
+            { name: "Nidorina", file: "nidorina" },
+            { name: "Nidoran♂", file: "nidoranm" },
+            { name: "Diglett", file: "diglett" },
+            { name: "Kadabra", file: "kadabra" },
+            { name: "Bellsprout", file: "bellsprout" },
+            { name: "Weepinbell", file: "weepinbell" },
+            { name: "Krabby", file: "krabby" },
+            { name: "Exeggcute", file: "exeggcute" },
+            { name: "Hitmonlee", file: "hitmonlee" },
+            { name: "Chansey", file: "chansey" },
+            { name: "Tangela", file: "tangela" },
+            { name: "Staryu", file: "staryu" },
+            { name: "Cyndaquil", file: "cyndaquil" },
+            { name: "Hoothoot", file: "hoothoot" },
+            { name: "Chinchou", file: "chinchou" },
+            { name: "Igglybuff", file: "igglybuff" },
+            { name: "Aipom", file: "aipom" },
+            { name: "Murkrow", file: "murkrow" },
+            { name: "Forretress", file: "forretress" },
+            { name: "Gligar", file: "gligar" },
+            { name: "Delibird", file: "delibird" },
+            { name: "Mantine", file: "mantine" },
+            { name: "Tyrogue", file: "tyrogue" },
+            { name: "Miltank", file: "miltank" },
+            { name: "Pupitar", file: "pupitar" },
+            { name: "Treecko", file: "treecko" },
+            { name: "Grovyle", file: "grovyle" },
+            { name: "Loudred", file: "loudred" },
+            { name: "Makuhita", file: "makuhita" },
+            { name: "Skitty", file: "skitty" },
+            { name: "Sableye", file: "sableye" },
+            { name: "Wailmer", file: "wailmer" },
+            { name: "Trapinch", file: "trapinch" },
+            { name: "Corphish", file: "corphish" },
+            { name: "Baltoy", file: "baltoy" },
+            { name: "Kecleon", file: "kecleon" },
+            { name: "Duskull", file: "duskull" },
+            { name: "Dusclops", file: "dusclops" },
+            { name: "Wynaut", file: "wynaut" },
+            { name: "Snorunt", file: "snorunt" },
+            { name: "Spheal", file: "spheal" },
+            { name: "Sealeo", file: "sealeo" },
+            { name: "Registeel", file: "registeel" },
+            { name: "Kyogre", file: "kyogre" },
+            { name: "Jirachi", file: "jirachi" },
+            { name: "Starly", file: "starly" },
+            { name: "Shinx", file: "shinx" },
+            { name: "Mothim", file: "mothim" },
+            { name: "Cherubi", file: "cherubi" },
+            { name: "Stunky", file: "stunky" },
+            { name: "Happiny", file: "happiny" },
+            { name: "Riolu", file: "riolu" },
+            { name: "Mantyke", file: "mantyke" },
+            { name: "Dusknoir", file: "dusknoir" },
+            { name: "Regigigas", file: "regigigas" },
+            { name: "Phione", file: "phione" },
+            { name: "Herdier", file: "herdier" },
+            { name: "Pansage", file: "pansage" },
+            { name: "Pansear", file: "pansear" },
+            { name: "Simipour", file: "simipour" },
+            { name: "Tranquill", file: "tranquill" },
+            { name: "Woobat", file: "woobat" },
+            { name: "Tympole", file: "tympole" },
+            { name: "Seismitoad", file: "seismitoad" },
+            { name: "Cottonee", file: "cottonee" },
+            { name: "Scrafty", file: "scrafty" },
+            { name: "Archen", file: "archen" },
+            { name: "Garbodor", file: "garbodor" },
+            { name: "Minccino", file: "minccino" },
+            { name: "Gothita", file: "gothita" },
+            { name: "Duosion", file: "duosion" },
+            { name: "Swanna", file: "swanna" },
+            { name: "Karrablast", file: "karrablast" },
+            { name: "Foongus", file: "foongus" },
+            { name: "Elgyem", file: "elgyem" },
+            { name: "Litwick", file: "litwick" },
+            { name: "Cubchoo", file: "cubchoo" },
+            { name: "Mienfoo", file: "mienfoo" },
+            { name: "Vullaby", file: "vullaby" },
+            { name: "Mandibuzz", file: "mandibuzz" },
+            { name: "Thundurus", file: "thundurus" },
+            { name: "Quilladin", file: "quilladin" },
+            { name: "Fennekin", file: "fennekin" },
+            { name: "Fletchling", file: "fletchling" },
+            { name: "Scatterbug", file: "scatterbug" },
+            { name: "Pancham", file: "pancham" },
+            { name: "Spritzee", file: "spritzee" },
+            { name: "Binacle", file: "binacle" },
+            { name: "Barbaracle", file: "barbaracle" },
+            { name: "Clauncher", file: "clauncher" },
+            { name: "Rowlet", file: "rowlet" },
+            { name: "Trumbeak", file: "trumbeak" },
+            { name: "Grubbin", file: "grubbin" },
+            { name: "Cutiefly", file: "cutiefly" },
+            { name: "Rockruff", file: "rockruff" },
+            { name: "Fomantis", file: "fomantis" },
+            { name: "Comfey", file: "comfey" },
+            { name: "Bruxish", file: "bruxish" },
+            { name: "Jangmo-o", file: "jangmoo" },
+            { name: "Cosmoem", file: "cosmoem" },
+            { name: "Pheromosa", file: "pheromosa" },
+            { name: "Poipole", file: "poipole" },
+            { name: "Blacephalon", file: "blacephalon" },
+            { name: "Raboot", file: "raboot" },
+            { name: "Sobble", file: "sobble" },
+            { name: "Dottler", file: "dottler" },
+            { name: "Gossifleur", file: "gossifleur" },
+            { name: "Drednaw", file: "drednaw" },
+            { name: "Appletun", file: "appletun" },
+            { name: "Arrokuda", file: "arrokuda" },
+            { name: "Cufant", file: "cufant" },
+            { name: "Duraludon", file: "duraludon" },
+            { name: "Enamorus", file: "enamorus" },
+            { name: "Sprigatito", file: "sprigatito" },
+            { name: "Tarountula", file: "tarountula" },
+            { name: "Tandemaus", file: "tandemaus" },
+            { name: "Charcadet", file: "charcadet" },
+            { name: "Shroodle", file: "shroodle" },
+            { name: "Grafaiai", file: "grafaiai" },
+            { name: "Finizen", file: "finizen" },
+            { name: "Cetoddle", file: "cetoddle" },
+            { name: "Tatsugiri", file: "tatsugiri" },
         ];
 
         const container = document.getElementById('pokemon-container');
