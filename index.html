@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,15 +14,22 @@
         }
 
         .grid-pokemon {
-            display: grid;
-            grid-template-columns: repeat(15, minmax(0, 1fr));
+            --columns: 8;
+            --card-size: 100px;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 0;
-            width: 100%;
-            max-width: 1350px;
+            width: calc(var(--columns) * var(--card-size));
+            max-width: 100%;
             margin: 0 auto;
         }
 
         .card {
+            flex: 0 0 calc(100% / var(--columns));
+            min-width: 0;
+            box-sizing: border-box;
             text-align: center;
             border: none;
             padding: 0;
@@ -36,8 +44,8 @@
         }
 
         .card img {
-            width: 90px;
-            height: 90px;
+            width: 85px;
+            height: 85px;
             max-width: 100%;
             object-fit: contain;
             image-rendering: pixelated;
@@ -48,11 +56,15 @@
         .card .name {
             font-weight: bold;
             margin: 0;
+            padding: 0 0 3px 0;
             font-size: 13px;
+            line-height: 16px;
             color: #ffffff;
+            overflow-wrap: anywhere;
         }
     </style>
 </head>
+
 <body>
 
     <div class="grid-pokemon" id="pokemon-container"></div>
@@ -113,6 +125,13 @@
 
         const container = document.getElementById('pokemon-container');
 
+        // Calcular automáticamente las columnas
+        // para conseguir una distribución casi cuadrada.
+        const total = pokemonList.length;
+        const columns = Math.max(1, Math.ceil(Math.sqrt(total)));
+
+        container.style.setProperty('--columns', columns);
+
         // Sprites shiny clásicos de Pokémon Showdown
         const baseUrl = "https://play.pokemonshowdown.com/sprites/gen5-shiny/";
 
@@ -124,7 +143,7 @@
             img.src = `${baseUrl}${poke.file}.png`;
             img.alt = poke.name;
 
-            // Sprite shiny alternativo si el principal no existe
+            // Sprite alternativo si el principal no existe
             img.onerror = function() {
                 this.onerror = null;
                 this.src = `https://play.pokemonshowdown.com/sprites/dex-shiny/${poke.file}.png`;
